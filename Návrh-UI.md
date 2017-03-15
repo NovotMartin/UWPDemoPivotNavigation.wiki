@@ -37,10 +37,54 @@ Budeme potřebovat:
 #### Settings
 Použijeme připravený Control z [UWP Community Toolkit ](http://uwpcommunitytoolkit.readthedocs.io/en/master/) pro nastavení komfortní tepelné zóny. Abychom ho mohli použít musíme přidat `namespaceace` do atributů elementu `Page`.
 
-     xmlns:ToolkitControls="using:Microsoft.Toolkit.Uwp.UI.Controls"
-Nyní budeme moct přistupovat ke třídám v tomto jmenném prostoru.
+     xmlns:Toolkit="using:Microsoft.Toolkit.Uwp.UI.Controls"
+Nyní budeme moct přistupovat ke třídám v tomto jmenném prostoru. Dále budeme potřebovat zavést **Converter** pro **Double2String**.
+Díky němu uvidíme číslo zaokrouhlené na dvě desetinná místa.
+
+Přidáme do projektu třídu a vhodně ji pojmenujeme. Třída musí implementovat `IValueConverter`
+
+    class Double2Temp : IValueConverter
+    {
+        object IValueConverter.Convert(object value, Type targetType, object parameter, string language)
+        {
+            var d = (double)value;
+            return string.Format("{0} °C", Math.Round(d, 2));
+        }
+        object IValueConverter.ConvertBack(object value, Type targetType, object parameter, string language)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+Tento Converter ještě budeme
 
 Do obsahu stránky vložíme:
 * 1x RangeSelector pro výběr rozsahu
 * 1x TextBox pro zadání výchozí polohy
-* potřebné popisky
+* ?x TextBlock pro popisky ovládání
+
+	<StackPanel>
+		<TextBlock Text="Nastav teplotni komfort:" />
+		<Toolkit:RangeSelector x:Name="rangeSelector"
+		   Minimum="-50" Maximum="50"
+		   Width="Auto" Height="40" Margin="50,0,50,0"
+		   ValueChanged="RangeSelector_ValueChanged"  />
+
+		<RelativePanel>
+			<TextBlock x:Name="txtOd"
+			   Text="{Binding RangeMin, Converter={StaticResource Double2Temp}, ElementName=rangeSelector}"
+			   RelativePanel.AlignLeftWithPanel="True" Margin="40,0,0,0" TextAlignment="Left"/>
+			<TextBlock x:Name="txtDo"
+				Text="{Binding RangeMax, Converter={StaticResource Double2Temp}, ElementName=rangeSelector}"
+				RelativePanel.AlignRightWithPanel="True" Margin="0,0,40,0" TextAlignment="Right"/>
+				
+			<TextBlock x:Name="txtVP" Text="Výchozí poloha:" Margin="0,30,0,0" RelativePanel.Below="txtDo"/>
+			<TextBox x:Name="TextBoxDefaultPoloha"
+				Toolkit:TextBoxRegex.ValidationMode="Forced"
+				Toolkit:TextBoxRegex.ValidationType="Number"
+				RelativePanel.AlignRightWithPanel="True"
+				RelativePanel.AlignVerticalCenterWith="txtVP" Margin="0,50,50,0" Width="Auto"/>
+			
+		</RelativePanel>                    
+	</StackPanel>
+
