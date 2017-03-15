@@ -1,6 +1,6 @@
 # Návrh GUI
 
-## Pivot
+# Pivot
 Do hlavní mřížky `<Grid></Grid>` přidáme `Pivot` ,pojmenujeme si ho a přidáme položky menu.
 
         <Pivot x:Name="rootPivot" >            
@@ -8,11 +8,11 @@ Do hlavní mřížky `<Grid></Grid>` přidáme `Pivot` ,pojmenujeme si ho a při
             <PivotItem Header="Settings"  ManipulationMode="None" > </PivotItem>          
         </Pivot>
 Kvůli problémům na které bychom později narazili (swipe v emulátoru při nastavování RangeSelectoru) přidáme `ManipulationMode="None"`
-### Obsah stránky
+## Obsah stránky
 Co bude na bsahem `PivotItem ` píšeme mezi párové tagy. Pro jednoduchost budeme `Controls ` psát přímo do `PivotItem ` a nebudeme pro jednotlivé stránky vytvářet vlastní `Page`
 
 Jako základní kontejner pro `Controls` použijeme `RelativePanel` nebo `StackPanel`
-#### Home
+## Home
 Budeme potřebovat:
    * 4x TextBlock na vypsání stavu.
    * 1x Tlačítko na obnovení předpovědi.
@@ -34,7 +34,7 @@ Budeme potřebovat:
                     <TextBlock x:Name="TB_Err" Text="" RelativePanel.AlignBottomWithPanel="True"
                        Margin="0,0,0,20" Foreground="Red" />
                 </RelativePanel>
-#### Settings
+## Settings
 Použijeme připravený Control z [UWP Community Toolkit ](http://uwpcommunitytoolkit.readthedocs.io/en/master/) pro nastavení komfortní tepelné zóny. Abychom ho mohli použít musíme přidat `namespaceace` do atributů elementu `Page`.
 
      xmlns:Toolkit="using:Microsoft.Toolkit.Uwp.UI.Controls"
@@ -92,3 +92,41 @@ Do obsahu stránky vložíme:
 		</RelativePanel>                    
 	</StackPanel>
 
+## Další užitečné věci
+Pomocí následující konstrukce se dá přizpůsobovat UI aktuálním rozměrům 
+
+	<VisualStateManager.VisualStateGroups>
+		<VisualStateGroup>
+			
+			<VisualState>
+				<VisualState.StateTriggers>
+					<AdaptiveTrigger MinWindowWidth="1000" />
+				</VisualState.StateTriggers>
+				<VisualState.Setters>
+					<Setter Target="SplitViewMenu.DisplayMode" Value="CompactInline" />
+					<Setter Target="SplitViewMenu.IsPaneOpen" Value="True" />
+				</VisualState.Setters>
+			</VisualState>
+
+			<VisualState>
+				<VisualState.StateTriggers>
+					<AdaptiveTrigger MinWindowWidth="720" />
+				</VisualState.StateTriggers>
+				<VisualState.Setters>
+					<Setter Target="SplitViewMenu.DisplayMode" Value="CompactOverlay" />
+					<Setter Target="SplitViewMenu.IsPaneOpen" Value="False" />
+				</VisualState.Setters>
+			</VisualState>
+			
+			<VisualState>
+				<VisualState.StateTriggers>
+					<AdaptiveTrigger MinWindowWidth="0" />
+				</VisualState.StateTriggers>
+				<VisualState.Setters>
+					<Setter Target="SplitViewMenu.DisplayMode" Value="Overlay" />
+
+				</VisualState.Setters>
+			</VisualState>
+			
+		</VisualStateGroup>
+	</VisualStateManager.VisualStateGroups>
