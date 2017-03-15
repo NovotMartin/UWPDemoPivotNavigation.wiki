@@ -56,7 +56,11 @@ Přidáme do projektu třídu a vhodně ji pojmenujeme. Třída musí implemento
         }
     }
 
-Tento Converter ještě budeme
+Tento Converter ještě budeme muset zavést do zdrojů `MainPage`
+
+    <Page.Resources>
+        <local:Double2Temp x:Key="Double2Temp"/>
+    </Page.Resources>
 
 Do obsahu stránky vložíme:
 * 1x RangeSelector pro výběr rozsahu
