@@ -15,7 +15,6 @@ Jako základní kontejner pro `Controls` použijeme `RelativePanel` nebo `StackP
 ## Home
 Budeme potřebovat:
    * 4x TextBlock na vypsání stavu.
-   * 1x Tlačítko na obnovení předpovědi.
    * 1x TextBlock na chybové hlášky a debug zprávy.
                 <RelativePanel>
                     <StackPanel>
@@ -27,10 +26,7 @@ Budeme potřebovat:
                         
                     </StackPanel>
 
-                    <Button x:Name="ButtonRefresh" Content="&#xE72C;" FontFamily="Segoe MDL2 Assets"
-                       Click="ButtonRefresh_Click" RelativePanel.Above="TB_Err"
-                       RelativePanel.AlignRightWithPanel="True" />
-
+                    
                     <TextBlock x:Name="TB_Err" Text="" RelativePanel.AlignBottomWithPanel="True"
                        Margin="0,0,0,20" Foreground="Red" />
                 </RelativePanel>
@@ -91,6 +87,16 @@ Do obsahu stránky vložíme:
 			
 		</RelativePanel>                    
 	</StackPanel>
+
+## Command Bar
+Abychom mohli elegantně přidat další ovládací prvky, využijeme připraveného Command Baru. Ten umístíme do spodní části stránky do `Page.BottomAppBar`. Přidáme dvě tlačítko. Jedno pro obnovení předpovědi a druhé pro sdílení na Facebook. 
+
+    <Page.BottomAppBar>
+        <CommandBar >
+            <AppBarButton Icon="Refresh" Label="Refresh" Click="ButtonRefresh_Click"></AppBarButton>
+            <AppBarButton Icon="Send" Label="Share" Click="ShareButton_Click"></AppBarButton>
+        </CommandBar>
+    </Page.BottomAppBar>
 
 ## Další užitečné věci
 Pomocí následující konstrukce se dá přizpůsobovat UI aktuálním rozměrům 
