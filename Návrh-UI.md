@@ -67,12 +67,15 @@ Do obsahu stránky vložíme:
 * 1x TextBox pro zadání výchozí polohy
 * ?x TextBlock pro popisky ovládání
 
-	<StackPanel>
-		<TextBlock Text="Nastav teplotni komfort:" />
-		<Toolkit:RangeSelector x:Name="rangeSelector"
-		   Minimum="-50" Maximum="50"
-		   Width="Auto" Height="40" Margin="50,0,50,0"
-		   ValueChanged="RangeSelector_ValueChanged"  />
+A teď kód...
+
+	 <StackPanel>
+		 <TextBlock Text="Nastav teplotni komfort:" />
+		 <Toolkit:RangeSelector x:Name="rangeSelector"
+		    Minimum="-50" Maximum="50"
+		    Width="Auto" Height="40" Margin="50,0,50,0"
+		    ValueChanged="RangeSelector_ValueChanged"/>
+
 
 		<RelativePanel>
 			<TextBlock x:Name="txtOd"
@@ -90,7 +93,7 @@ Do obsahu stránky vložíme:
 				RelativePanel.AlignVerticalCenterWith="txtVP" Margin="0,50,50,0" Width="Auto"/>
 			
 		</RelativePanel>                    
-	</StackPanel>
+	 </StackPanel>
 
 ## Command Bar
 Abychom mohli elegantně přidat další ovládací prvky, využijeme připraveného Command Baru. Ten umístíme do spodní části stránky do `Page.BottomAppBar`. Přidáme dvě tlačítko. Jedno pro obnovení předpovědi a druhé pro sdílení na Facebook. 
