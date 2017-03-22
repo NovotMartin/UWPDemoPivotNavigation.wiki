@@ -16,6 +16,9 @@ Jako základní kontejner pro `Controls` použijeme `RelativePanel` nebo `StackP
 Budeme potřebovat:
    * 4x TextBlock na vypsání stavu.
    * 1x TextBlock na chybové hlášky a debug zprávy.
+   * (1x Image na ikonku pro předpověď)
+
+
                 <RelativePanel>
                     <StackPanel>
                         
@@ -24,6 +27,7 @@ Budeme potřebovat:
                         <TextBlock x:Name="TB_stupne"  FontSize="40"  Text=""            HorizontalAlignment="Center"/>
                         <TextBlock x:Name="TB_srazky"  FontSize="20"  Text=""            HorizontalAlignment="Center"/>
                         
+                        <Image x:Name="ImageWeatherIcon" Width="200" Height="200" HorizontalAlignment="Center"/>
                     </StackPanel>
 
                     
